@@ -1,0 +1,34 @@
+{% extends 'animes/base.html' %}
+{% block title %}Jikan | Catálogo de anime{% endblock %}
+{% block content %}
+    <h1>Animes destacados en Jikan</h1>
+    <p class="introduccion">Seis títulos del ranking de MyAnimeList consultados mediante la API pública de Jikan.</p>
+    {% if error %}
+    <p class="aviso" role="alert">{{ error }}</p>
+    {% else %}
+    <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Ranking de anime">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Título</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col" class="numero">Episodios</th>
+                    <th scope="col" class="numero">Puntuación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for anime in animes %}
+                <tr>
+                    <th scope="row"><a href="{{ anime.url }}">{{ anime.title }}</a></th>
+                    <td>{{ anime.type|default_if_none:"—" }}</td>
+                    <td class="numero">{{ anime.episodes|default_if_none:"—" }}</td>
+                    <td class="numero">{{ anime.score|default_if_none:"—" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="vacio">Jikan no devolvió títulos.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+{% endblock %}

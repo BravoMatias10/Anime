@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Catálogo de anime{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'animes/estilos.css' %}">
+</head>
+<body>
+    <header class="barra">
+        <nav class="contenedor navegacion" aria-label="Navegación principal">
+            <a class="marca" href="{% url 'listar' %}">Catálogo de anime</a>
+            <div class="enlaces">
+                <a href="{% url 'listar' %}"{% if request.path == '/' %} aria-current="page"{% endif %}>Animes</a>
+                <a href="{% url 'api_animes' %}">API JSON</a>
+                <a href="{% url 'referencia' %}"{% if request.path == '/referencia/' %} aria-current="page"{% endif %}>Jikan</a>
+            </div>
+        </nav>
+    </header>
+    <main class="contenedor">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
