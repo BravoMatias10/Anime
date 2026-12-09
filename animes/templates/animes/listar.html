@@ -7,7 +7,16 @@
         <h2 id="titulo-guardados">Mi catálogo</h2>
         <p class="introduccion"><a class="boton" href="{% url 'agregar' %}">Agregar anime manualmente</a></p>
         <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Animes guardados">
-            <table>
+            <table class="tabla-catalogo">
+                <colgroup>
+                    <col class="col-id">
+                    <col class="col-titulo">
+                    <col>
+                    <col class="col-genero">
+                    <col class="col-anio">
+                    <col class="col-episodios">
+                    <col class="col-acciones">
+                </colgroup>
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
@@ -24,7 +33,20 @@
                     <tr>
                         <td><a href="{% url 'api_anime' anime.pk %}">{{ anime.pk }}</a></td>
                         <th scope="row">{{ anime.titulo }}</th>
-                        <td>{{ anime.sinopsis }}</td>
+                        <td>
+                            {% if anime.sinopsis|length > 180 %}
+                            <details class="sinopsis">
+                                <summary>
+                                    <span class="sinopsis-resumen">{{ anime.sinopsis|truncatechars:150 }}</span>
+                                    <span class="sinopsis-abrir">Leer más</span>
+                                    <span class="sinopsis-cerrar">Leer menos</span>
+                                </summary>
+                                <p>{{ anime.sinopsis }}</p>
+                            </details>
+                            {% else %}
+                            {{ anime.sinopsis }}
+                            {% endif %}
+                        </td>
                         <td>{{ anime.genero }}</td>
                         <td class="numero">{{ anime.anio|stringformat:"d" }}</td>
                         <td class="numero">{{ anime.episodios }}</td>

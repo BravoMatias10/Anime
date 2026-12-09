@@ -188,3 +188,51 @@ a {
 .seccion h2 {
     margin: 0 0 .75rem;
 }
+
+.tabla-catalogo {
+    min-width: 46rem;
+    table-layout: fixed;
+}
+
+.tabla-catalogo th,
+.tabla-catalogo td {
+    padding-inline: .75rem;
+}
+
+.tabla-catalogo thead th,
+.tabla-catalogo .boton {
+    white-space: nowrap;
+}
+
+.col-id { width: 3.25rem; }
+.col-titulo { width: 19%; }
+.col-genero { width: 16%; }
+.col-anio { width: 4.25rem; }
+.col-episodios { width: 5.5rem; }
+.col-acciones { width: 7.5rem; }
+
+.sinopsis summary {
+    cursor: pointer;
+}
+
+.sinopsis-abrir,
+.sinopsis-cerrar {
+    color: #175c53;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.sinopsis-cerrar,
+.sinopsis[open] .sinopsis-resumen,
+.sinopsis[open] .sinopsis-abrir {
+    display: none;
+}
+
+.sinopsis[open] .sinopsis-cerrar {
+    display: inline;
+}
+
+.sinopsis p {
+    margin: .5rem 0 0;
+    white-space: pre-line;
+}
