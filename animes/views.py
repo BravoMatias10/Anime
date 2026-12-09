@@ -124,6 +124,7 @@ def ranking_anilist():
                     episodes
                     format
                     averageScore
+                    coverImage { large }
                 }
             }
         }

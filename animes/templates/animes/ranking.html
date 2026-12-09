@@ -1,5 +1,12 @@
 <section class="seccion" id="anilist" aria-labelledby="titulo-anilist">
-    <h2 id="titulo-anilist">Animes destacados en AniList</h2>
+    <div class="cabecera-seccion">
+        {% if pagina_ranking %}
+        <h1 id="titulo-anilist">Ranking de AniList</h1>
+        {% else %}
+        <h2 id="titulo-anilist">Animes destacados</h2>
+        {% endif %}
+        <span class="fuente">Por popularidad en AniList</span>
+    </div>
     {% if anilist_error %}
         {% if ranking %}
         <p class="aviso" role="status">AniList no respondió. Se muestran los últimos resultados obtenidos.</p>
@@ -8,34 +15,34 @@
         {% endif %}
     {% endif %}
     {% if ranking %}
-    <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Ranking de anime de AniList">
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Título</th>
-                    <th scope="col">Tipo</th>
-                    <th scope="col" class="numero">Episodios</th>
-                    <th scope="col" class="numero">Puntuación / 100</th>
-                    <th scope="col">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for anime in ranking %}
-                <tr>
-                    <th scope="row">{{ anime.title.romaji }}</th>
-                    <td>{{ anime.format|default_if_none:"—" }}</td>
-                    <td class="numero">{{ anime.episodes|default_if_none:"—" }}</td>
-                    <td class="numero">{{ anime.averageScore|default_if_none:"—" }}</td>
-                    <td>
-                        {% if anime.id %}
-                        <a class="boton secundario" href="{% url 'agregar_anilist' anime.id %}" aria-label="Agregar {{ anime.title.romaji }} a mi catálogo">Agregar a mi catálogo</a>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+    <ul class="estanteria">
+        {% for anime in ranking %}
+        <li class="ficha">
+            <div class="ficha-portada">
+                {% if anime.coverImage.large %}
+                <img src="{{ anime.coverImage.large }}" alt="" width="100" height="144" loading="lazy">
+                {% else %}
+                <span aria-hidden="true">{{ anime.title.romaji }}</span>
+                {% endif %}
+            </div>
+            <div class="ficha-contenido">
+                {% if pagina_ranking %}
+                <h2>{{ anime.title.romaji }}</h2>
+                {% else %}
+                <h3>{{ anime.title.romaji }}</h3>
+                {% endif %}
+                <p class="ficha-meta">
+                    {% if anime.format %}<span>{{ anime.format }}</span>{% endif %}
+                    {% if anime.episodes %}<span>{{ anime.episodes }} ep.</span>{% endif %}
+                    {% if anime.averageScore %}<span>{{ anime.averageScore }}/100</span>{% endif %}
+                </p>
+                {% if anime.id %}
+                <a class="boton secundario" href="{% url 'agregar_anilist' anime.id %}" aria-label="Agregar {{ anime.title.romaji }} a mi catálogo">Agregar a mi catálogo</a>
+                {% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
     {% elif not anilist_error %}
     <p>AniList no devolvió títulos.</p>
     {% endif %}

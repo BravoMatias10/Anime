@@ -1,6 +1,5 @@
 {% extends 'animes/base.html' %}
 {% block title %}AniList | Catálogo de anime{% endblock %}
 {% block content %}
-    <h1>Ranking de AniList</h1>
-    {% include 'animes/ranking.html' %}
+    {% include 'animes/ranking.html' with pagina_ranking=True %}
 {% endblock %}
