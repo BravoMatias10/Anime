@@ -114,7 +114,7 @@ def ranking_anilist():
 
     consulta = '''
         {
-            Page(perPage: 6) {
+            Page(perPage: 12) {
                 media(type: ANIME, sort: POPULARITY_DESC, isAdult: false) {
                     id
                     title { romaji }
@@ -153,7 +153,7 @@ def ranking_anilist():
         cache.set('pausa_anilist', True, 30)
         return {'ranking': respaldo or [], 'anilist_error': True}
 
-    ranking = ranking[:6]
+    ranking = ranking[:12]
     cache.set('ranking_anilist', ranking, 300)
     cache.set('ultimo_ranking_anilist', ranking, 86400)
     return {'ranking': ranking}
