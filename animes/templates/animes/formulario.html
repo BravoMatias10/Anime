@@ -2,6 +2,9 @@
 {% block title %}{{ titulo }} | Catálogo de anime{% endblock %}
 {% block content %}
     <h1>{{ titulo }}</h1>
+    {% if aviso %}
+    <p class="aviso" role="alert">{{ aviso }}</p>
+    {% endif %}
     <form method="post" class="formulario">
         {% csrf_token %}
         {{ form.as_p }}

@@ -180,3 +180,11 @@ a {
 .formulario .errorlist {
     color: #a12439;
 }
+
+.seccion {
+    margin-top: 1.5rem;
+}
+
+.seccion h2 {
+    margin: 0 0 .75rem;
+}

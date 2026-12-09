@@ -40,7 +40,9 @@ La estructura sigue el proyecto anterior de productos: una aplicación, rutas co
 
 La API devuelve 400 en caso de datos inválidos y 404 cuando el ID no existe. El año es un entero entre 1900 y 9999 y la cantidad de episodios debe ser positiva.
 
-La página [Jikan](http://127.0.0.1:8000/referencia/) solicita el [ranking de anime](https://api.jikan.moe/v4/top/anime) y muestra hasta seis resultados con su título, tipo, episodios y puntuación. Usa `urllib.request`, incluido en Python. La consulta es de solo lectura y los resultados se muestran sin guardarlos en SQLite. Si Jikan falla, la página muestra un aviso y la API local sigue respondiendo.
+La [portada](http://127.0.0.1:8000/) muestra hasta seis títulos del [ranking de Jikan](https://api.jikan.moe/v4/top/anime?limit=6). Django consulta Jikan con `urllib.request`, incluido en Python, y reutiliza la respuesta durante cinco minutos. Si Jikan falla, la aplicación muestra un aviso y puede mostrar los últimos resultados disponibles en la memoria del servidor. El panel **Mi catálogo** sigue disponible con sus registros de SQLite.
+
+**Agregar a mi catálogo** abre un formulario con los datos del anime de Jikan ya completados. Al pulsar **Guardar** se crea una copia en SQLite que puedes editar o eliminar. Puedes completar a mano cualquier campo que Jikan haya dejado vacío. Las operaciones de la API propia se aplican a esos registros de SQLite.
 
 ## Demostración para la evaluación
 
