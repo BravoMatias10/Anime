@@ -16,7 +16,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Abre [el catálogo](http://127.0.0.1:8000/). SQLite se crea al aplicar las migraciones y el catálogo local empieza vacío.
+Abre [el catálogo](http://127.0.0.1:8000/). SQLite se crea al aplicar las migraciones. Desde la portada puedes agregar, editar o eliminar registros con los botones de la tabla. El botón Eliminar abre una página de confirmación.
 
 ## Cómo está organizado
 

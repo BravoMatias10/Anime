@@ -2,11 +2,13 @@ import json
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_http_methods
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from .forms import AnimeForm
 from .models import Anime
 from .serializers import AnimeSerializer
 
@@ -14,6 +16,31 @@ from .serializers import AnimeSerializer
 def listar(request):
     animes = Anime.objects.order_by('id')
     return render(request, 'animes/listar.html', {'animes': animes})
+
+
+@require_http_methods(['GET', 'POST'])
+def formulario_anime(request, pk=None):
+    anime = get_object_or_404(Anime, pk=pk) if pk is not None else None
+    datos = request.POST if request.method == 'POST' else None
+    form = AnimeForm(datos, instance=anime)
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('listar')
+
+    titulo = 'Editar anime' if anime else 'Agregar anime'
+    return render(request, 'animes/formulario.html', {'form': form, 'titulo': titulo})
+
+
+@require_http_methods(['GET', 'POST'])
+def eliminar_anime(request, pk):
+    anime = get_object_or_404(Anime, pk=pk)
+
+    if request.method == 'POST':
+        anime.delete()
+        return redirect('listar')
+
+    return render(request, 'animes/eliminar.html', {'anime': anime})
 
 
 @api_view(['GET', 'POST'])

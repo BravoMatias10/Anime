@@ -1,0 +1,11 @@
+{% extends 'animes/base.html' %}
+{% block title %}Eliminar anime | Catálogo de anime{% endblock %}
+{% block content %}
+    <h1>Eliminar anime</h1>
+    <p>¿Quieres eliminar <strong>{{ anime.titulo }}</strong> del catálogo?</p>
+    <form method="post" class="acciones">
+        {% csrf_token %}
+        <button type="submit" class="boton peligro">Eliminar anime</button>
+        <a class="boton secundario" href="{% url 'listar' %}">Cancelar</a>
+    </form>
+{% endblock %}

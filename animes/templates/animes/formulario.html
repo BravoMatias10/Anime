@@ -1,0 +1,13 @@
+{% extends 'animes/base.html' %}
+{% block title %}{{ titulo }} | Catálogo de anime{% endblock %}
+{% block content %}
+    <h1>{{ titulo }}</h1>
+    <form method="post" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="acciones">
+            <button type="submit" class="boton">Guardar</button>
+            <a class="boton secundario" href="{% url 'listar' %}">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

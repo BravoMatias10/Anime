@@ -114,3 +114,69 @@ tbody tr:nth-child(even) {
 a {
     color: #175c53;
 }
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.boton {
+    display: inline-block;
+    padding: .4rem .75rem;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    background: #175c53;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    text-decoration: underline;
+}
+
+.boton.secundario {
+    border-color: #b4c8c3;
+    background: #fff;
+    color: #175c53;
+}
+
+.boton.peligro {
+    background: #a12439;
+    color: #fff;
+}
+
+.formulario {
+    max-width: 36rem;
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d7e3df;
+    border-radius: .65rem;
+    background: #fff;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: .25rem;
+    font-weight: 600;
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #879d97;
+    border-radius: .35rem;
+    font: inherit;
+}
+
+.formulario textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.formulario .errorlist {
+    color: #a12439;
+}
