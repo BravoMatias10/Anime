@@ -128,10 +128,15 @@ def ranking_anilist():
             }
         }
     '''
+    cuerpo = json.dumps({'query': ' '.join(consulta.split())}, separators=(',', ':'))
     peticion = Request(
         'https://graphql.anilist.co',
-        data=json.dumps({'query': consulta}).encode('utf-8'),
-        headers={'Content-Type': 'application/json', 'Accept': 'application/json'},
+        data=cuerpo.encode('utf-8'),
+        headers={
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'User-Agent': 'CatalogoAnime/1.0 (+https://github.com/BravoMatias10/Anime)',
+        },
         method='POST',
     )
     try:
