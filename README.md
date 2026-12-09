@@ -40,7 +40,7 @@ La estructura sigue el proyecto anterior de productos: una aplicación, rutas co
 
 La API devuelve 400 en caso de datos inválidos y 404 cuando el ID no existe. El año es un entero entre 1900 y 9999 y la cantidad de episodios debe ser positiva.
 
-La [portada](http://127.0.0.1:8000/) muestra hasta doce títulos del [catálogo de AniList](https://docs.anilist.co/) ordenados por popularidad. Django envía una consulta GraphQL por POST a `https://graphql.anilist.co` con `urllib.request`, incluido en Python, y reutiliza la respuesta durante cinco minutos. Si AniList falla, la aplicación muestra un aviso y puede mostrar los últimos resultados disponibles en la memoria del servidor. El panel **Mi catálogo** sigue disponible con sus registros de SQLite.
+La [portada](http://127.0.0.1:8000/) muestra hasta 48 títulos del [catálogo de AniList](https://docs.anilist.co/) ordenados por popularidad. Django envía una consulta GraphQL por POST a `https://graphql.anilist.co` con `urllib.request`, incluido en Python, y reutiliza la respuesta durante cinco minutos. Si AniList falla, la aplicación muestra un aviso y puede mostrar los últimos resultados disponibles en la memoria del servidor. El panel **Mi catálogo** sigue disponible con sus registros de SQLite.
 
 **Agregar a mi catálogo** abre un formulario con los datos del anime de AniList ya completados. Al pulsar **Guardar** se crea una copia en SQLite que puedes editar o eliminar. Puedes completar a mano cualquier campo que AniList haya dejado vacío. Las operaciones de la API propia se aplican a esos registros de SQLite.
 

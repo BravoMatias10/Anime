@@ -5,7 +5,10 @@
         <div class="portada-texto">
             <h1 id="titulo-portada">Tu biblioteca<br>de anime</h1>
             <p>Descubre los títulos populares de AniList y guarda tus favoritos en tu catálogo.</p>
-            <a class="boton" href="#anilist">Explorar animes</a>
+            <div class="acciones">
+                <a class="boton" href="#anilist">Explorar animes</a>
+                <a class="boton secundario" href="#mi-catalogo">Ir a mi catálogo</a>
+            </div>
         </div>
         <div class="libros" aria-hidden="true">
             {% for anime in ranking|slice:":3" %}
@@ -24,7 +27,7 @@
         </div>
     </section>
     {% include 'animes/ranking.html' %}
-    <section class="seccion" aria-labelledby="titulo-guardados">
+    <section class="seccion" id="mi-catalogo" aria-labelledby="titulo-guardados">
         <div class="cabecera-seccion">
             <h2 id="titulo-guardados">Mi catálogo</h2>
             <a class="boton secundario" href="{% url 'agregar' %}">Agregar anime manualmente</a>
